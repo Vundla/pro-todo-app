@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro To-Do App</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr" defer></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="app-header">
+            <h1 id="project-title">Today</h1>
+            <div class="project-selector">
+                <label for="project-select">Project:</label>
+                <select id="project-select"></select>
+            </div>
+        </header>
+
+        <main class="task-view">
+            <ul id="todo-list"></ul>
+            <button id="show-task-form-btn" class="add-task-button">+ Add task</button>
+            <div id="task-form-container" class="hidden">
+                <form id="task-form">
+                    <input type="text" id="task-text-input" placeholder="Task name" required>
+                    <textarea id="task-desc-input" placeholder="Description"></textarea>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="priority-select">Priority</label>
+                            <select id="priority-select">
+                                <option value="1">Priority 1</option>
+                                <option value="2">Priority 2</option>
+                                <option value="3">Priority 3</option>
+                                <option value="4" selected>Priority 4</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="date-picker">Due Date</label>
+                            <input type="text" id="date-picker" placeholder="Select a date...">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" id="cancel-btn">Cancel</button>
+                        <button type="submit">Add task</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <div id="reminder-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>Set Reminder</h3>
+            <p>Select a date and time for the reminder.</p>
+            <input type="text" id="reminder-date-picker" placeholder="Select date and time...">
+            <div class="form-actions">
+                <button type="button" id="cancel-reminder-btn">Cancel</button>
+                <button type="button" id="save-reminder-btn">Save Reminder</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

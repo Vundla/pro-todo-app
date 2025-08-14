@@ -1,0 +1,690 @@
+/* --- General Setup & Typography --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    margin: 0;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 800px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+}
+
+/* --- Header --- */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 1.75rem;
+}
+
+.project-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* --- Task List --- */
+.task-view {
+    position: relative;
+}
+
+#todo-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.task-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    gap: 1rem;
+    position: relative;
+}
+
+.task-item .task-checkbox {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #ccc;
+    border-radius: 50%;
+    margin-top: 2px;
+    flex-shrink: 0;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.task-item.completed .task-checkbox {
+    background-color: #34c759;
+    border-color: #34c759;
+}
+
+.task-item .task-details {
+    flex-grow: 1;
+}
+
+.task-item .task-text {
+    font-size: 1rem;
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.task-item .task-description {
+    font-size: 0.85rem;
+    color: #777;
+    margin-top: 0.25rem;
+}
+
+/* --- Priority Indicators --- */
+.task-item.priority-1 { border-left: 4px solid #d1453b; padding-left: 1rem; }
+.task-item.priority-2 { border-left: 4px solid #eb8909; padding-left: 1rem; }
+.task-item.priority-3 { border-left: 4px solid #246fe0; padding-left: 1rem; }
+/* Priority 4 has no border */
+
+/* --- Add Task Button --- */
+.add-task-button {
+    background: none;
+    border: none;
+    color: #007bff;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0.5rem 0;
+    margin-top: 1rem;
+}
+
+/* --- Add Task Form --- */
+.hidden {
+    display: none !important;
+}
+
+#task-form-container {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-top: 1rem;
+}
+
+#task-form input[type="text"],
+#task-form textarea,
+#task-form select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+#task-form textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.form-group {
+    flex: 1;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+#task-form button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#task-form button[type="submit"] {
+    background-color: #007bff;
+    color: white;
+}
+
+#task-form #cancel-btn {
+    background-color: #f1f1f1;
+    color: #333;
+}
+/* --- General Setup & Typography --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    margin: 0;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 800px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+}
+
+/* --- Header --- */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 1.75rem;
+}
+
+.project-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* --- Task List --- */
+.task-view {
+    position: relative;
+}
+
+#todo-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.task-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    gap: 1rem;
+    position: relative;
+}
+
+.task-item .task-checkbox {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #ccc;
+    border-radius: 50%;
+    margin-top: 2px;
+    flex-shrink: 0;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.task-item.completed .task-checkbox {
+    background-color: #34c759;
+    border-color: #34c759;
+}
+
+.task-item .task-details {
+    flex-grow: 1;
+}
+
+.task-item .task-text {
+    font-size: 1rem;
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.task-item .task-description {
+    font-size: 0.85rem;
+    color: #777;
+    margin-top: 0.25rem;
+}
+
+/* --- Priority Indicators --- */
+.task-item.priority-1 { border-left: 4px solid #d1453b; padding-left: 1rem; }
+.task-item.priority-2 { border-left: 4px solid #eb8909; padding-left: 1rem; }
+.task-item.priority-3 { border-left: 4px solid #246fe0; padding-left: 1rem; }
+/* Priority 4 has no border */
+
+/* --- Add Task Button --- */
+.add-task-button {
+    background: none;
+    border: none;
+    color: #007bff;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0.5rem 0;
+    margin-top: 1rem;
+}
+
+/* --- Add Task Form --- */
+.hidden {
+    display: none !important;
+}
+
+#task-form-container {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-top: 1rem;
+}
+
+#task-form input[type="text"],
+#task-form textarea,
+#task-form select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+#task-form textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.form-group {
+    flex: 1;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+#task-form button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#task-form button[type="submit"] {
+    background-color: #007bff;
+    color: white;
+}
+
+#task-form #cancel-btn {
+    background-color: #f1f1f1;
+    color: #333;
+}
+
+/* --- Date Picker & Due Date Styles --- */
+#date-picker {
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.task-duedate {
+    font-size: 0.8rem;
+    color: #555;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+    padding: 0.2rem 0.5rem;
+    margin-top: 0.5rem;
+    display: inline-block;
+}
+/* --- Add to the bottom of styles.css --- */
+
+/* --- Task Action Buttons (Remove, Reminder) --- */
+.task-actions {
+    display: flex;
+    gap: 0.5rem;
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.task-item:hover .task-actions {
+    opacity: 1;
+}
+
+.task-action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #888;
+}
+
+.task-action-btn:hover {
+    color: #333;
+}
+
+
+/* --- Reminder Modal Styles --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 400px;
+}
+
+#reminder-date-picker {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.task-reminder-indicator {
+    font-size: 0.8rem;
+    color: #d1453b; /* Red to indicate an active reminder */
+    margin-left: 0.5rem;
+}
+/* --- General Setup & Typography --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    margin: 0;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 800px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+}
+
+/* --- Header --- */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 1.75rem;
+}
+
+.project-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* --- Task List --- */
+.task-view {
+    position: relative;
+}
+
+#todo-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.task-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid #eee;
+    gap: 1rem;
+    position: relative;
+}
+
+.task-item.completed {
+    background-color: #fafafa;
+}
+
+.task-item .task-checkbox {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #ccc;
+    border-radius: 50%;
+    margin-top: 2px;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.task-item.completed .task-checkbox {
+    background-color: #34c759;
+    border-color: #34c759;
+}
+
+.task-item .task-details {
+    flex-grow: 1;
+}
+
+.task-item .task-text {
+    font-size: 1rem;
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.task-item .task-description {
+    font-size: 0.85rem;
+    color: #777;
+    margin-top: 0.25rem;
+}
+
+.task-meta {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+/* --- Priority Indicators --- */
+.task-item.priority-1 { border-left: 4px solid #d1453b; padding-left: 1rem; }
+.task-item.priority-2 { border-left: 4px solid #eb8909; padding-left: 1rem; }
+.task-item.priority-3 { border-left: 4px solid #246fe0; padding-left: 1rem; }
+
+/* --- Add Task Button --- */
+.add-task-button {
+    background: none;
+    border: none;
+    color: #007bff;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0.5rem 0;
+    margin-top: 1rem;
+}
+
+/* --- Add Task Form --- */
+.hidden {
+    display: none !important;
+}
+
+#task-form-container {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-top: 1rem;
+}
+
+#task-form input[type="text"],
+#task-form textarea,
+#task-form select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+#task-form textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.form-group {
+    flex: 1;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+#task-form button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#task-form button[type="submit"] {
+    background-color: #007bff;
+    color: white;
+}
+
+#task-form #cancel-btn {
+    background-color: #f1f1f1;
+    color: #333;
+}
+
+/* --- Date Picker & Due Date Styles --- */
+#date-picker, #reminder-date-picker {
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.task-duedate {
+    font-size: 0.8rem;
+    color: #555;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+    padding: 0.2rem 0.5rem;
+    display: inline-block;
+}
+
+/* --- Task Action Buttons (Remove, Reminder) --- */
+.task-actions {
+    display: flex;
+    gap: 0.5rem;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.task-item:hover .task-actions {
+    opacity: 1;
+}
+
+.task-action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #888;
+    padding: 0;
+}
+
+.task-action-btn:hover {
+    color: #333;
+}
+
+/* --- Reminder Indicator & Modal Styles --- */
+.task-reminder-indicator {
+    font-size: 0.8rem;
+    color: #d1453b;
+    font-weight: bold;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 400px;
+}
